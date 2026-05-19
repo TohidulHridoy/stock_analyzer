@@ -13,8 +13,10 @@ import os
 
 # Add src to path
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, BASE_DIR)
-sys.path.insert(0, os.path.dirname(BASE_DIR))
+PARENT_DIR = os.path.dirname(BASE_DIR)
+sys.path.insert(0, BASE_DIR)        # /mount/src/stock_analyzer/stock_analyzer
+sys.path.insert(0, PARENT_DIR)      # /mount/src/stock_analyzer
+sys.path.insert(0, os.path.dirname(PARENT_DIR))  # /mount/src
 from src import config
 from src.data.fetcher import StockDataFetcher
 from src.data.data_loader import MultiStockDataLoader
